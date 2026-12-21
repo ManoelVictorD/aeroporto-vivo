@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeroporto Vivo: movimento previsto nas festas de 2026/2027 por aeroporto, período e métrica</title>
+<meta name="description" content="Painel do movimento previsto nos aeroportos brasileiros nas festas de fim de ano de 2026/2027: mais de 8,5 milhões de passageiros, cada aeroporto com período, pico e métrica próprios, sem somar passageiros com assentos. Fonte e data em cada número.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141820'/%3E%3Cpath d='M4 22h24M16 22V8M9 14l7-6 7 6' stroke='%23ffb703' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='16' cy='26' r='2' fill='%23ff6b35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Aeroporto Vivo">
+<meta property="og:description" content="Mais de 8,5 milhões de passageiros nas festas, mas cada aeroporto divulga período e métrica diferentes. Painel por aeroporto, período, pico e métrica, sem somar grandezas incompatíveis.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141820">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Aeroporto Vivo", "url": "https://manoelvictord.github.io/aeroporto-vivo/", "description": "Painel do movimento previsto nos aeroportos brasileiros nas festas de 2026/2027, por aeroporto, período, pico e métrica, sem somar passageiros com assentos.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<a class="pular" href="#explorar">Pular para explorar as divulgações</a>
+
+<nav class="torre-nav" aria-label="Navegação do painel">
+  <span class="torre-marca">GRU · BSB · CNF · AENA</span>
+  <a href="#titulo-marcos">Marcos</a>
+  <a href="#explorar">Divulgações</a>
+  <a href="#titulo-contagens">Regiões</a>
+  <a href="#titulo-lista">Suas viagens</a>
+  <a href="#titulo-checklist">Checklist</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-texto">
+    <p class="hero-selo">Festas de fim de ano 2026/2027 · recorte de 21/12/2026</p>
+    <h1>Aeroporto <span class="sinal-txt">Vivo</span></h1>
+    <p class="hero-sub">São <strong>mais de 8,5 milhões de passageiros</strong> esperados entre
+    19/12/2026 e 05/01/2027, mas <strong>cada aeroporto divulga período e métrica
+    diferentes</strong>: Guarulhos conta passageiros de 23/12 a 04/01, Brasília conta dezembro
+    inteiro e a Aena conta assentos, não gente. Este painel é o mapa comparável, com fonte e
+    data em cada número e nenhuma soma de grandezas incompatíveis.</p>
+    <p class="frescor" id="frescor-aviso" role="status">Recorte coletado em 21/12/2026, revisar até 06/01/2027. Previsão não é movimento realizado.</p>
+    <p class="hero-fonte" id="hero-fonte">Fonte principal: Ministério do Turismo, levantamento com projeções das concessionárias, publicado em 18/12/2026.</p>
+  </div>
+  <div class="painel-partidas" role="img" aria-label="Painel de partidas estilizado: Guarulhos com pico de 152 mil passageiros em 4 de janeiro de 2027, Brasília com pico em 22 de dezembro e rede Aena com 2,8 milhões de assentos, grandeza diferente de passageiros">
+    <div class="painel-topo" aria-hidden="true"><span>PARTIDAS · FESTAS 2026/2027</span><span>GRU · BSB · AENA</span></div>
+    <div class="painel-linhas" aria-hidden="true">
+      <span class="painel-linha"><b>GRU</b><i>passageiros 23/12 a 04/01</i><em>pico 04/01 · 152 mil</em></span>
+      <span class="painel-linha"><b>BSB</b><i>passageiros, dezembro inteiro</i><em>pico 22/12 · 51 mil</em></span>
+      <span class="painel-linha"><b>CNF</b><i>480 mil passageiros nas festas</i><em>1,4 mi de assentos no mês</em></span>
+      <span class="painel-linha"><b>AENA</b><i>assentos, não passageiros</i><em>2,8 milhões</em></span>
+      <span class="painel-linha"><b>+ 21</b><i>divulgações no recorte</i><em></em></span>
+    </div>
+    <div class="selo-pista" aria-hidden="true">NÃO SOME<br>PASSAGEIRO COM ASSENTO</div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="secao" aria-label="Números do recorte">
+    <div id="kpis" class="kpis">
+<article class="kpi"><div class="kpi-valor">mais de 8,5 milhões</div><div class="kpi-rotulo">Passageiros esperados nas festas</div><p class="kpi-detalhe">Nos principais aeroportos, de 19/12/2026 a 05/01/2027.</p><p class="kpi-fonte">Fonte: Ministério do Turismo, 18/12/2026</p></article>
+<article class="kpi"><div class="kpi-valor">1,6 milhão</div><div class="kpi-rotulo">Guarulhos, maior fluxo em passageiros</div><p class="kpi-detalhe">De 23/12/2026 a 04/01/2027, picos de 147 mil e 152 mil.</p><p class="kpi-fonte">Fonte: GRU Airport, 17/12/2026</p></article>
+<article class="kpi"><div class="kpi-valor">2,8 milhões</div><div class="kpi-rotulo">Rede Aena, em assentos</div><p class="kpi-detalhe">Assentos ofertados em 18 aeroportos. Somar com passageiros engana.</p><p class="kpi-fonte">Fonte: Aena Brasil, 17/12/2026</p></article>
+</div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-marcos">
+    <h2 id="titulo-marcos">Linha do tempo das festas</h2>
+    <p class="secao-intro">Oito marcos, da abertura da conta de Viracopos ao fechamento do
+    período do Ministério. A contagem é calculada no seu navegador a partir de hoje. Toque num
+    marco para filtrar as divulgações daquela métrica.</p>
+    <div id="marcos" class="marcos"></div>
+    <p class="mapa-nota" id="proximo-marco">Próximo marco calculado ao abrir a página.</p>
+  </section>
+
+  <section class="secao" id="explorar" aria-labelledby="titulo-explorar">
+    <h2 id="titulo-explorar">Explorar as 25 divulgações por métrica</h2>
+    <p class="secao-intro">Escolha a métrica e veja cada aeroporto com o período exato da
+    conta dele. Onde a fonte não publica o pico do dia, o painel escreve
+    <strong>pico não publicado</strong>: não publicado nunca vira zero nem dia vazio. A soma
+    do filtro só aparece quando métrica e período são os mesmos.</p>
+    <div id="form-filtros">
+      <div class="campos">
+        <label>Métrica
+          <select id="filtro-tipo" name="metrica">
+            <option value="todos">Passageiros e assentos (sem somar)</option>
+            <option value="passageiros">Só passageiros previstos</option>
+            <option value="assentos">Só assentos ofertados</option>
+          </select>
+        </label>
+        <label>Região
+          <select id="filtro-nivel" name="regiao">
+            <option value="todos">Todas as regiões</option>
+          </select>
+        </label>
+        <label>Situação do pico
+          <select id="filtro-uf" name="situacao">
+            <option value="todos">Com e sem pico publicado</option>
+            <option value="com-pico">Só com pico publicado</option>
+            <option value="sem-pico">Só pico não publicado</option>
+          </select>
+        </label>
+        <label>Buscar aeroporto
+          <input id="busca" name="busca" type="search" autocomplete="off"
+            placeholder="Ex.: Guarulhos, CNF, Recife">
+        </label>
+      </div>
+      <p id="filtro-erro" class="erro" role="alert" hidden></p>
+    </div>
+    <div id="resultado" aria-live="polite" aria-busy="true">
+      <div class="estado-carregando" data-estado="carregando" role="status">
+        <div class="skeleton skeleton-linha" aria-hidden="true"></div>
+        <p>Carregando as divulgações do recorte…</p>
+      </div>
+    </div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: divulgações por aeroporto, métrica e período">
+      <table id="tabela-divulgacoes">
+        <thead><tr>
+          <th scope="col">Aeroporto</th><th scope="col">Métrica e região</th><th scope="col">Valor e período</th>
+          <th scope="col">Pico</th><th scope="col">Detalhe</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="acoes">
+      <button type="button" id="btn-copiar">Copiar resumo do filtro</button>
+      <button type="button" id="btn-csv">Baixar CSV do filtro</button>
+      <span id="acao-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <article id="detalhe" class="detalhe" aria-live="polite"></article>
+    <p class="aviso" id="aviso"></p>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-contagens">
+    <h2 id="titulo-contagens">Divulgações por região</h2>
+    <p class="secao-intro">As 25 divulgações em seis recortes. O mesmo aeroporto pode
+    aparecer mais de uma vez quando as fontes divulgam métrica ou período diferentes, como
+    Confins e Fortaleza: é o retrato fiel da divulgação, não duplicidade.</p>
+    <canvas id="grafico-regioes" class="grafico-regioes" width="900" height="300" role="img" aria-label="Gráfico de barras: divulgações por região, Sudeste com 8, Nordeste com 6, Centro-Oeste com 4, Norte com 3, Sul com 2 e rede com 2"></canvas>
+    <div id="contagens" class="contagens"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-lista">
+    <h2 id="titulo-lista">Suas viagens (CSV local)</h2>
+    <p class="secao-intro">Cole ou importe um CSV <code>aeroporto;data</code> com o código do
+    aeroporto e o dia da viagem e receba a leitura de cada uma: dia de pico, dentro do
+    período divulgado ou fora do recorte. O arquivo é lido só no seu navegador, nada é
+    enviado.</p>
+    <label class="rotulo-bloco" for="csv-texto">Viagens em CSV</label>
+    <textarea id="csv-texto" rows="5" spellcheck="false" placeholder="aeroporto;data&#10;GRU;2026-12-28&#10;CNF;25/12/2026&#10;BSB;2026-12-22"></textarea>
+    <div class="acoes">
+      <button type="button" id="btn-importar">Cruzar com o recorte</button>
+      <label class="botao-arquivo">Importar arquivo CSV
+        <input id="csv-arquivo" type="file" accept=".csv,text/csv" hidden>
+      </label>
+      <span id="csv-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolável: suas viagens cruzadas com o recorte">
+      <table id="tabela-importados">
+        <thead><tr>
+          <th scope="col">Aeroporto</th><th scope="col">Data</th><th scope="col">Leitura no recorte</th>
+        </tr></thead>
+        <tbody><tr><td colspan="3" class="vazio" data-estado="vazio">Nenhuma lista cruzada ainda. Cole um CSV ou importe o arquivo para ver a leitura das suas viagens.</td></tr></tbody>
+      </table>
+</div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-checklist">
+    <h2 id="titulo-checklist">Antes de ir para o aeroporto: confira</h2>
+    <ul id="checklist" class="checklist"></ul>
+  </section>
+</main>
+
+<footer>
+  <p id="fontes"></p>
+  <p>Aeroporto Vivo: painel aberto e gratuito. Código e dados em
+  <a href="https://github.com/ManoelVictorD/aeroporto-vivo">github.com/ManoelVictorD/aeroporto-vivo</a>.</p>
+</footer>
+
+<script type="module" src="src/app.mjs"></script>
+<script src="sw-register.js" defer></script>
+</body>
+</html>

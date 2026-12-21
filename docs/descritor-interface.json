@@ -1,0 +1,12 @@
+{
+  "nome": "aeroporto-vivo",
+  "tipo_interface": "dashboard",
+  "secoes": ["torre-nav", "hero", "placas-kpi", "pista-marcos", "explorar-tabela", "grafico-canvas-regioes", "csv-viagens", "checklist", "rodape"],
+  "header_nav": "fixo-topo-com-nav",
+  "cards": { "geometria": "placas-terminal", "raio": "12px", "sombra": "profunda", "colunas": 5 },
+  "tipografia": { "display": "Arial Narrow", "corpo": "Segoe UI", "escala": "1.333" },
+  "espacamento": { "ritmo": "16px", "container": "1180px" },
+  "grafico": "canvas-barras-regioes",
+  "rolagem": "nativa",
+  "cores": ["#141820", "#ffb703", "#ff6b35", "#4cc9f0"]
+}
