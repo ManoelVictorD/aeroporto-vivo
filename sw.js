@@ -1,6 +1,6 @@
 // Service worker versionado (ESP-07): cache-first so do proprio
 // dominio, nunca API/nao-GET/cross-origin. Atualizacao: bump da versao.
-const CACHE = 'aeroporto-vivo-v3';
+const CACHE = 'aeroporto-vivo-v4';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './frame-buster.js', './observabilidade-ui.js'];
 self.addEventListener('install', (e) => {

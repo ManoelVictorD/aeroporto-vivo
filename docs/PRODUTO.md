@@ -42,6 +42,14 @@ movimento previsto do meu aeroporto no meu dia, com período e
 métrica claros, para escolher dia e antecedência sem cair na soma
 que mistura passageiro com assento.
 
+Métrica North Star: consultas em que a pessoa abre o detalhe de um
+aeroporto com período, pico e métrica lidos na mesma tela, sem
+precisar somar contas incompatíveis para decidir.
+
+Métrica de guarda: nenhum número aparece sem fonte, data, período e
+métrica; soma só entre métrica e período iguais, e pico não
+publicado nunca vira zero nem dia vazio.
+
 ## Limites declarados
 
 Previsão de concessionária não é movimento realizado e pode mudar.

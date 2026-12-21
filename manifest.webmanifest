@@ -47,7 +47,15 @@
     {
       "name": "Ver divulgações por métrica",
       "short_name": "Ver divulgações",
-      "url": "./#conteudo"
+      "description": "Abre direto nas divulgações por aeroporto, período e métrica",
+      "url": "./#conteudo",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
