@@ -8,5 +8,5 @@
   "espacamento": { "ritmo": "16px", "container": "1180px" },
   "grafico": "canvas-barras-regioes",
   "rolagem": "nativa",
-  "cores": ["#141820", "#ffb703", "#ff6b35", "#4cc9f0"]
+  "cores": ["#141820", "#ffb703", "#ff9e6e", "#4cc9f0"]
 }

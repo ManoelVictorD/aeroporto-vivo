@@ -213,10 +213,10 @@ $("btn-csv").addEventListener("click", () => {
 const tetoRegiao = Math.max(...seriePorRegiao().map((r) => r.total));
 // Gráfico de barras em canvas (dado também em lista acessível abaixo).
 {
-  const tela = $("grafico-regioes");
+  const tela = /** @type {HTMLCanvasElement} */ (/** @type {unknown} */ ($("grafico-regioes")));
   const ctx = tela.getContext("2d");
   const serie = seriePorRegiao();
-  const cores = ["#ffb703", "#4cc9f0", "#ff6b35", "#b8f135", "#c77dff", "#eef3f6"];
+  const cores = ["#ffb703", "#4cc9f0", "#ff9e6e", "#b8f135", "#c77dff", "#eef3f6"];
   ctx.fillStyle = "#1e2531";
   ctx.fillRect(0, 0, tela.width, tela.height);
   const larguraBarra = tela.width / serie.length;

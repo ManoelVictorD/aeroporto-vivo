@@ -15,9 +15,9 @@ estrutura, layout e tipografia mudaram de verdade, não só a cor.
 | `--asfalto` | `#141820` | fundo de pista |
 | `--asfalto-claro` | `#1e2531` | placas e cartões |
 | `--gelo` | `#eef3f6` | texto principal |
-| `--gelo-suave` | `#c3ced6` | texto secundário |
+| `--gelo-suave` | `#d7e1e8` | texto secundário |
 | `--sinal` | `#ffb703` | sinalização de pista, títulos e valores |
-| `--cone` | `#ff6b35` | alerta, pico e não publicado |
+| `--cone` | `#ff9e6e` | alerta, pico e não publicado |
 | `--ceu` | `#4cc9f0` | período, média e links |
 | `--linha` | `#39434f` | bordas e divisórias |
 

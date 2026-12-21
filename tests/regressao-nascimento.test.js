@@ -83,7 +83,7 @@ test("celular: contagem em largura total, sem palavra por linha", () => {
 
 test("identidade própria: painel de partidas noturno, sem Armadaine nem modelo", () => {
   const css = ler("styles.css");
-  for (const token of ["#141820", "#ffb703", "#ff6b35", "#4cc9f0"]) {
+  for (const token of ["#141820", "#ffb703", "#ff9e6e", "#4cc9f0"]) {
     assert.ok(css.includes(token), `token ausente: ${token}`);
   }
   assert.ok(!css.toLowerCase().includes("armadaine"));
