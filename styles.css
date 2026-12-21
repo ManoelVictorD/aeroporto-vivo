@@ -106,8 +106,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .painel-linha:nth-child(4) { animation-delay: 0.24s; }
 .painel-linha:nth-child(5) { animation-delay: 0.32s; }
 @keyframes virar {
-  from { opacity: 0; transform: rotateX(70deg); }
-  to { opacity: 1; transform: rotateX(0); }
+  from { transform: rotateX(70deg); }
+  to { transform: rotateX(0); }
 }
 .painel-linha b { font-family: var(--fonte-numero); font-size: 1.15rem; color: var(--sinal); }
 .painel-linha i { color: var(--gelo-suave); font-style: normal; font-size: 0.9rem; }
