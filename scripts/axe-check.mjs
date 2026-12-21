@@ -45,6 +45,9 @@ try {
     for (const v of resultado.violations) {
       console.log(
         `axe ${vp.nome} [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} nó(s))`);
+      for (const no of v.nodes.slice(0, 5)) {
+        console.log(`  nó: ${no.target.join(" ")} :: ${String(no.html).slice(0, 160)}`);
+      }
     }
     console.log(
       `axe ${vp.nome}: ${graves.length} critical/serious, ` +
