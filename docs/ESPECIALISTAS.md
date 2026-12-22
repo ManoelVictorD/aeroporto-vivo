@@ -136,3 +136,24 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem serviço próprio em rede e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão do conjunto de dados em `docs/DATASET-CARD.md` com origem, cobertura e viés declarado, precisão medida por teste e deriva por frescor; sem modelo de ML, cartão de modelo é N/A por superfície inexistente. Avaliação humana amostral com rubrica e avaliador independente declarada no cartão.
+
+## ESP-16 Acessibilidade: cores forçadas (2026-12-22)
+
+- Veredito: PASSA. Suporte real a `@media (forced-colors: active)` em
+  `elevacao-a11y.css`, folha que a interface já carrega, sem redesenho e sem tocar
+  na identidade fora desse modo.
+- Critério: borda em `CanvasText`, fundo `Canvas`, link `LinkText`,
+  botão `ButtonFace`/`ButtonText`, campo `Field`/`FieldText`, foco
+  `:focus-visible` com contorno de 3px em `Highlight`, estado atual e
+  selecionado com contorno `Highlight`, desabilitado em `GrayText`,
+  selo/status/alerta com borda própria para nenhuma informação depender
+  só de cor de fundo, e `canvas`/`svg`/`img` com
+  `forced-color-adjust: auto`. Nenhum `forced-color-adjust: none`: a
+  paleta escolhida pela pessoa nunca é anulada.
+- Gate executável: `tests/forced-colors-esp16.test.js` cobra a media query, o foco visível em
+  `Highlight`, as cores do sistema e a ligação da folha na página, na
+  suíte de testes que o CI já executa. Remover o bloco reprova o CI.
+- Prova de render: Chromium headless local com emulação
+  `forced-colors: active` via CDP sobre a página real do repositório,
+  com `matchMedia` ativo e estilos computados conferidos; números e
+  HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
