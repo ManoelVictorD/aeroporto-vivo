@@ -1,5 +1,13 @@
 # Política de Segurança: Aeroporto Vivo
 
+## Versões suportadas
+
+| Versão | Suporte |
+|---|---|
+| 1.0.x (atual: 1.0.0) | Sim, correções de segurança |
+| anteriores a 1.0.0 | Não |
+
+
 ## Escopo
 
 Site estático (HTML/CSS/JS vanilla, zero dependência de runtime) publicado no GitHub Pages. Sem back-end, sem banco, sem contas, sem coleta de dados: a CSP declara `connect-src 'none'` e toda a leitura (filtros, busca, cruzamento do CSV de viagens) acontece no navegador do visitante. A lista de viagens informada nunca sai da máquina do usuário. Não há dado pessoal para vazar porque nenhum é coletado.

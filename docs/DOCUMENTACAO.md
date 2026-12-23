@@ -34,3 +34,48 @@ quebrado reprova no CI pela conferência de links. Captura de tela da
 interface mora no `README.md` e é refeita quando a interface muda.
 Documentação acompanha a versão publicada: mudança de comportamento
 sem mudança de documento é defeito.
+
+## Índice Diátaxis dos documentos existentes (2026-12-23)
+
+Cada documento abaixo existe neste repositório e mora em um modo só. Modo sem documento próprio fica registrado como ausente, sem conteúdo inventado para preencher.
+
+### Tutorial
+
+- [README.md](../README.md)
+
+### Guia de tarefa
+
+- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [SUPPORT.md](../SUPPORT.md)
+- [docs/MOBILE.md](MOBILE.md)
+- [docs/RELEASE.md](RELEASE.md)
+- [docs/ROLLBACK.md](ROLLBACK.md)
+- [docs/RUNBOOK.md](RUNBOOK.md)
+- [docs/pipeline.md](pipeline.md)
+
+### Referência
+
+- [CHANGELOG.md](../CHANGELOG.md)
+- [SECURITY.md](../SECURITY.md)
+- [PRIVACY.md](../PRIVACY.md)
+- [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md)
+- [docs/DATASET-CARD.md](DATASET-CARD.md)
+- [docs/DESIGN.md](DESIGN.md)
+- [docs/DICIONARIO-DE-DADOS.md](DICIONARIO-DE-DADOS.md)
+- [docs/DOCUMENTACAO.md](DOCUMENTACAO.md)
+- [docs/MATRIZ-TESTES.md](MATRIZ-TESTES.md)
+- [docs/PERFORMANCE.md](PERFORMANCE.md)
+- [docs/SLO.md](SLO.md)
+- [docs/architecture.md](architecture.md)
+
+### Explicação
+
+- [THREAT-MODEL.md](../THREAT-MODEL.md)
+- [INCIDENT-RESPONSE.md](../INCIDENT-RESPONSE.md)
+- [docs/ARSENAL-2026-12-21.md](ARSENAL-2026-12-21.md)
+- [docs/AUDITORIA-ESPECIALIZADA.md](AUDITORIA-ESPECIALIZADA.md)
+- [docs/ELEVACAO-ESP-2026-12-21.md](ELEVACAO-ESP-2026-12-21.md)
+- [docs/ESPECIALISTAS.md](ESPECIALISTAS.md)
+- [docs/PRODUTO.md](PRODUTO.md)
+- [docs/adversarial-test.md](adversarial-test.md)
+- [docs/adr/0001-registro-de-decisoes.md](adr/0001-registro-de-decisoes.md)
