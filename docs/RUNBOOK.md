@@ -1,60 +1,71 @@
-# Runbook de operação: Aeroporto Vivo
+# Aeroporto Vivo: caderno de operação
 
-Superfície operada: painel web estático com pipeline de dados versionado. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+Painel estático sobre o movimento previsto nos aeroportos brasileiros
+nas festas de 2026/2027. Não há coleta ao vivo de voo: o que a tela
+mostra nasce de divulgações oficiais transcritas para arquivos em
+`data/`, processadas por `src/pipeline.mjs` e lidas por `src/data.mjs`.
+Operar este projeto é, acima de tudo, não misturar métricas que os
+aeroportos divulgaram com períodos diferentes.
 
-## Sinais
+## A armadilha conhecida dos números
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+Guarulhos anunciou 1,6 milhão de passageiros de 23/12 a 04/01;
+Brasília anunciou 1,5 milhão em janela própria. Somar esses números
+como se fossem o mesmo recorte é o erro clássico deste painel, e a
+interface foi desenhada para não fazer isso. Se alguém relatar que o
+total não fecha com a soma dos cartões, o diagnóstico começa em
+`data/divulgacoes.csv` e em `data/contexto-oficial.json`: confira
+período, métrica e fonte de cada linha antes de suspeitar do código de
+`src/analytics.mjs`.
 
-## Alerta por taxa de queima
+## Atualizar os dados e publicar
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa-de-queima.mjs`:
+1. Transcreva a divulgação nova para `data/divulgacoes.csv` mantendo a
+   fonte e o período declarados pelo aeroporto.
+2. Rode `npm run ingest` para validar e normalizar a entrada; linha
+   fora do formato para aqui, com motivo nomeado.
+3. Gere a exportação conferível com `npm run export-data` e compare o
+   resumo em `data/resumo-recorte.txt` com o esperado.
+4. Sirva local com `npm run serve` (porta 4173) e olhe o painel como
+   passageiro, inclusive no celular.
+5. O merge na principal aciona `pages.yml`. Depois da publicação,
+   abra o endereço público e confirme que o recorte novo aparece.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Como saber se está saudável
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+Disponibilidade é vigiada por `uptime.yml`; o objetivo mensal e o
+orçamento de erro vivem em `docs/SLO.md`. O segundo sinal de saúde é
+cobertura: `npm run test:coverage` exige linhas e funções completas em
+`src/analytics.mjs`, `src/pipeline.mjs`, `src/data.mjs` e
+`src/estados.mjs`, porque número de aeroporto errado com página no ar
+continua sendo falha. Console limpo é cobrado por
+`npm run console-check` a cada push.
 
-## Recuperação
+## Quando algo quebra
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+- Cartão de aeroporto vazio: provavelmente a linha dele caiu na
+  ingestão. Rode `npm run ingest` de novo e leia qual validação barrou.
+- Gráfico torto só no celular: reproduza na largura do aparelho,
+  confira `npm run visual-check` e a baseline versionada antes de
+  ajustar estilo.
+- Total divergente do divulgado: volte à armadilha dos períodos. Se a
+  fonte corrigiu a divulgação, atualize o CSV com a correção e registre
+  no commit qual comunicado mudou.
+- Página fora do ar: veja a última execução de `pages.yml`; falha de
+  publicação não se resolve republicando dado, e sim corrigindo o
+  passo que quebrou.
 
-## Postmortem sem culpa
+## Reversão
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
+Rollback aqui é republicar a versão anterior do painel pelo caminho de
+`docs/ROLLBACK.md`, incluindo os CSVs daquela versão, para tela e dado
+voltarem juntos. Não edite número direto no HTML gerado: a fonte da
+verdade é `data/`, e edição manual some na próxima ingestão.
 
-## Métricas por tipo de superfície
+## Escalação
 
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+Quem responde pelo painel é o mantenedor do repositório. Divulgação
+oficial corrigida em cima da hora, com o painel mostrando número
+revogado, é o caso de acionar na hora por issue de alerta. Relato de
+segurança vai pelo canal privado de `SECURITY.md`. Pedido de dado novo
+de aeroporto sem fonte oficial publicada não entra, mesmo com pressa.
