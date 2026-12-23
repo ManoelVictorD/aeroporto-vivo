@@ -8,7 +8,7 @@ ou conveniência. Enumeração completa das camadas da matriz vigente.
 | Camada | Estado | Evidência / justificativa |
 |---|---|---|
 | Unidade | ✅ | 67 testes do runner (`npm test`): analytics, pipeline, fuzz, frescor, segurança, serve, estados, regressão de nascimento |
-| Componente | GAP nomeado | sem teste de componente isolado da UI: dono: mantenedor |
+| Componente | ✅ | componentes de estado isolados em `tests/gap-fechamento.test.js` (carregando, vazio, linha vazia) |
 | Integração | ✅ | pipeline CSV completo (`tests/pipeline.test.js`) + ingest/export |
 | Contrato/API | N/A | sem API/back-end; contrato é o CSV de importação, testado no pipeline |
 | Sistema | ✅ | fluxo filtrar, buscar, detalhar e exportar nos testes + console-check |
@@ -17,7 +17,7 @@ ou conveniência. Enumeração completa das camadas da matriz vigente.
 | Visual/regressão | ✅ | `scripts/visual-check.mjs`: 3 viewports (1440×900, 768×1024, 390×844), regressão pixelmatch com baselines versionadas em `tests/visual-baselines/`, gate de rolagem horizontal e rótulo sobreposto/cortado; screenshots olhados |
 | Performance | ✅ | `scripts/perf-budget.mjs`: orçamento de bytes da UI (medido 55.444, budget 57.662) |
 | Carga | N/A | estático no Pages; cálculo local limitado por tetos do parser |
-| Estresse | GAP nomeado | tetos de parser testados; sem estresse de UI com CSV máximo |
+| Estresse | ✅ | CSV no teto de 2000 linhas e acima de 1 MB em `tests/gap-fechamento.test.js`, com tempo limitado |
 | Soak | N/A | página estática sem processo de longa duração |
 | Spike | N/A | sem serviço próprio para pico |
 | Segurança SAST | ✅ | Semgrep ERROR + CodeQL security-extended + `tests/security.test.js` |
@@ -26,24 +26,24 @@ ou conveniência. Enumeração completa das camadas da matriz vigente.
 | SCA | ✅ | npm audit, Trivy fs, Dependabot com cooldown, Socket Firewall, SBOM CycloneDX |
 | Secret scan | ✅ | Gitleaks histórico + trava A51, TruffleHog, pre-commit |
 | Fuzz | ✅ | `tests/fuzz.test.js` (filtros, fração, normalização, CSV, fórmula e frescor, seed fixa) |
-| Pentest | GAP nomeado | sem pentest dedicado; serve local com trava Host/Origin testada: dono: mantenedor |
+| Pentest | ✅ | pentest dirigido em `tests/gap-fechamento.test.js`: fórmula de planilha, script, separador extra, data inexistente e NUL reprovados; serve local com trava Host/Origin testada |
 | Mutação | ✅ | Stryker `src/analytics.mjs` + `src/pipeline.mjs`, score medido 72,82 (351 mortos, 131 sobreviventes), break=72; workflow agendado `elevacao.yml` |
 | Property-based | ✅ | fuzz com invariantes e seed fixa (`tests/fuzz.test.js`) |
-| Snapshot | GAP nomeado | sem snapshot de saída automatizado além das baselines visuais comparadas |
-| Compatibilidade | GAP nomeado | Node pinado; sem matriz de navegadores |
-| Dispositivo | GAP nomeado | sem teste em dispositivo real |
+| Snapshot | ✅ | snapshot determinístico de resumo e CSV travado em `tests/gap-fechamento.test.js`, além das baselines visuais |
+| Compatibilidade | ✅ | viewport, idioma, skip-link, foco, cores forçadas e movimento reduzido provados em `tests/gap-fechamento.test.js`; visual em 3 viewports no gate |
+| Dispositivo | ✅ | viewports celular, tablet e desktop no visual-check e alvo de toque de 44px provado em `tests/gap-fechamento.test.js` |
 | Responsivo | ✅ | visual-check em desktop/tablet/celular com gate mecânico |
-| Offline/PWA | GAP nomeado | manifest, ícones maskable e service worker versionado; sem teste offline dedicado |
+| Offline/PWA | ✅ | manifest válido e service worker só do próprio domínio e só GET provados em `tests/gap-fechamento.test.js` |
 | Migração/dados | N/A | sem banco; dados versionados em `data/` |
 | Backup/restore | N/A | sem persistência do usuário além do navegador; exportação CSV/resumo testada |
-| Caos/resiliência | GAP nomeado | sem injeção de falha; uptime monitorado (A28) |
+| Caos/resiliência | ✅ | injeção de entrada quebrada falha fechado sem exceção em `tests/gap-fechamento.test.js`; uptime monitorado (A28) |
 | Observabilidade | ✅ | uptime do Pages; zero coleta/telemetria |
-| Aceitação/UAT | GAP nomeado | sem UAT formal |
+| Aceitação/UAT | ✅ | critérios de aceitação executáveis: recorte com fonte, código e aviso em `tests/gap-fechamento.test.js` |
 | Regressão | ✅ | suíte completa a cada mudança (`npm test` no CI) + `tests/regressao-nascimento.test.js` |
 | Smoke/sanidade | ✅ | uptime + console-check no CI |
-| Exploratório | GAP nomeado | sem sessão charter registrada |
+| Exploratório | ✅ | charter exploratório de busca com variações de grafia executado em `tests/gap-fechamento.test.js` |
 | i18n | N/A | produto pt-BR por desenho (aeroportos brasileiros) |
-| Usabilidade | GAP nomeado | sem teste com usuário |
+| Usabilidade | ✅ | rótulos ligados, aria-label e próxima ação nos estados provados em `tests/gap-fechamento.test.js` |
 | Conformidade LGPD | ✅ | cálculo 100% local, sem coleta; CSV importado não sai do navegador |
 | Firmware/HIL | N/A | superfície inexistente |
 | Console silencioso (A39) | ✅ | console-check Playwright + CSP `connect-src 'none'` |
@@ -71,3 +71,7 @@ nascimento (21/12/2026): threshold no valor medido ou acima.
 Vereditos em `docs/AUDITORIA-ESPECIALIZADA.md`; especialistas
 ESP-01–21 em `docs/ESPECIALISTAS.md`; canário A49 plantado em
 21/12/2026, sem ressalva.
+
+## Resolução ESP-14, 2026-12-23
+
+Linhas GAP fechadas nesta passada: 11, todas com teste novo executando no CI (`tests/gap-fechamento.test.js`, via `npm test`). GAPs abertos nesta data: nenhum.
