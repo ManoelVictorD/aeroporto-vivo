@@ -166,3 +166,34 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 ## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
 
 - Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito em torno da armadilha de somar divulgações com períodos diferentes e da cadeia de ingestão dos CSVs. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
+
+## ESP-15 a ESP-21, conferência de 2026-12-26
+
+Passada sobre previsão de movimento nas festas: a pergunta que guiou
+cada veredito foi se o viajante continua decidindo com número íntegro.
+
+- ESP-15: N/A nomeado. Nenhuma imagem de conteúdo é exibida na
+  página; ícones e capturas do manifesto não são conteúdo, e os
+  gráficos nascem de dados, não de arquivo de imagem. Sem elemento
+  de imagem, srcset não tem onde morar.
+- ESP-16: PASSA. Título único e descritivo, nomeando movimento
+  previsto nas festas de 2026/2027 por aeroporto, período e métrica;
+  página única, sem vista que troque por baixo do título.
+- ESP-17: PASSA com correção. A varredura achou o registro do service
+  worker engolindo a falha em silêncio; agora o catch declara em
+  comentário que offline é bônus e a previsão segue online. Os demais
+  blocos já justificavam a decisão, como a cópia que avisa na tela
+  quando o navegador recusa.
+- ESP-18: PASSA com correção. `.env.example` novo documenta
+  CHROME_PATH e o CI da plataforma, que são as únicas leituras de
+  ambiente, ambas dos scripts de conferência.
+- ESP-19: PASSA. Dependency review presente no ci.yml, restrito a
+  pull request, action por SHA completo no actions.lock e corte em
+  severidade alta para dependência nova ou atualizada.
+- ESP-20: PASSA com correção. O SLO passou a dizer quando uma pessoa
+  é acionada: festa chegando, previsão fora ou errada, rollback ou
+  correção da ingestão dos CSVs ao alcance. Oscilação isolada fica na
+  issue.
+- ESP-21: N/A nomeado. Não existe treino nem serviço de modelo; a
+  previsão é cálculo determinístico sobre divulgações oficiais, sem
+  dado de treino para validar esquema.
