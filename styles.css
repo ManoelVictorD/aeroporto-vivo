@@ -32,11 +32,11 @@ body {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
-.pular, .skip-link {
+.skip-link {
   position: absolute; left: -9999px; top: 0; padding: 0.6rem 1rem;
   background: var(--sinal); color: var(--asfalto); z-index: 9999; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center;
 }
-.pular:focus, .skip-link:focus { left: 0; }
+.skip-link:focus { left: 0; }
 a { color: var(--ceu); }
 button, select, input, textarea { font: inherit; }
 button { cursor: pointer; }
